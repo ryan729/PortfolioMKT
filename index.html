@@ -590,6 +590,25 @@
     footer { flex-direction: column; gap: 1rem; text-align: center; }
     #case-study > div > div:last-child { grid-template-columns: 1fr !important; }
   }
+
+  /* Language switcher */
+  .lang-switch {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--amber);
+    text-decoration: none;
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .lang-switch:hover {
+    background: var(--cream);
+    color: var(--bg);
+  }
 </style>
 </head>
 <body>
@@ -604,9 +623,11 @@
     <li><a href="#proyectos">Proyectos</a></li>
     <li><a href="#case-study">Case Study</a></li>
     <li><a href="#colaboraciones">Clientes</a></li>
+    <li><a href="#reel">Reel</a></li>
     <li><a href="#sobre-mi">Sobre mí</a></li>
     <li><a href="#herramientas">Herramientas</a></li>
     <li><a href="#contacto">Contacto</a></li>
+    <li><a href="./en.html" class="lang-switch">EN</a></li>
   </ul>
 </nav>
 
@@ -972,6 +993,71 @@
       </div>
     </a>
 
+  </div>
+</section>
+
+
+<!-- VIDEO REEL -->
+<section id="reel" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-top: 6rem; padding-bottom: 6rem;">
+  <div class="section-label">Video reel</div>
+
+  <div class="reveal" style="max-width: 900px; margin: 0 0 3.5rem;">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--cream); line-height: 1.25; margin-bottom: 1rem;">
+      Producciones <em style="color: var(--amber); font-style: italic;">seleccionadas</em> — dirigidas, grabadas y colorizadas.
+    </h2>
+    <p style="font-size: 0.95rem; line-height: 1.75; color: var(--text-dim); max-width: 680px;">
+      Todos los proyectos a continuación fueron producidos con equipo propio. Desde guionización y dirección hasta colorización y entrega final.
+    </p>
+  </div>
+
+  <!-- Featured video -->
+  <div class="reveal" style="margin-bottom: 3rem;">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Destilería Casa Mi Herencia — Comercial de marca</p>
+    <div style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/LILdDSNinC8" title="Tequila Rancho mi Herencia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+    </div>
+  </div>
+
+  <!-- Crazymoon spots grid -->
+  <div class="reveal" style="margin-bottom: 2rem;">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Cervecería Artesanal Crazymoon — Spots de producto</p>
+  </div>
+  <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3rem;">
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/bkM9RulmX0I" title="Crazywings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">Crazywings</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Spot de producto · Dirección, grabación y colorización</div>
+      </div>
+    </div>
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/yWAJcWr9VDg" title="CrazyBurger" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">CrazyBurger</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Spot de producto · Dirección, grabación y colorización</div>
+      </div>
+    </div>
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/48asB6CsRlI" title="CrazyBBQ Sandwich" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">CrazyBBQ Sandwich</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Spot de producto · Dirección, grabación y colorización</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal project -->
+  <div class="reveal">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Proyecto personal — Cortometraje</p>
+    <div style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/8PWnHScWXaE" title="Proyecto Personal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+    </div>
   </div>
 </section>
 

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego Camorlinga — Marketing & Digital Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0b;
+    --bg2: #141412;
+    --bg3: #1c1c19;
+    --cream: #f0ebe0;
+    --amber: #d4a843;
+    --amber-dim: #8a6b28;
+    --text: #c8c3b8;
+    --text-dim: #6b6760;
+    --border: #2a2a26;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--amber);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.5;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(12,12,11,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(212,168,67,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,168,67,0.03) 0%, transparent 60%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-desc {
+    max-width: 480px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber-dim);
+    padding-bottom: 0.25rem;
+    transition: all 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .hero-cta:hover { color: var(--cream); border-color: var(--cream); gap: 1.25rem; }
+  .hero-scroll {
+    position: absolute; right: 4rem; bottom: 5rem;
+    writing-mode: vertical-rl;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--amber-dim), transparent);
+    animation: scrollLine 2s 1.5s infinite;
+  }
+
+  /* About strip */
+  .about-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 0.4rem;
+  }
+  .strip-divider { width: 1px; height: 50px; background: var(--border); }
+
+  /* Sections */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 3.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px;
+    height: 1px;
+    background: var(--amber-dim);
+  }
+
+  /* Projects grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+    cursor: none;
+    position: relative;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: var(--amber-dim); }
+  .project-card:hover .card-img-placeholder { transform: scale(1.04); }
+  .project-card:hover .card-arrow { opacity: 1; transform: translate(0, 0); }
+
+  /* Layout variants */
+  .card-wide   { grid-column: span 8; }
+  .card-narrow { grid-column: span 4; }
+  .card-third  { grid-column: span 4; }
+  .card-half   { grid-column: span 6; }
+
+  .card-img-wrap {
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--bg3);
+    position: relative;
+  }
+  .card-narrow .card-img-wrap { aspect-ratio: 3/4; }
+
+  /* Placeholder image areas — replace src with your actual images */
+  .card-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Each project gets a subtle tinted bg */
+  .c1 { background: linear-gradient(135deg, #1a1408 0%, #2c1f06 100%); }
+  .c2 { background: linear-gradient(135deg, #0e1a12 0%, #122010 100%); }
+  .c3 { background: linear-gradient(135deg, #14101a 0%, #1e1028 100%); }
+  .c4 { background: linear-gradient(135deg, #1a0e10 0%, #2a1014 100%); }
+  .c5 { background: linear-gradient(135deg, #101418 0%, #141c24 100%); }
+  .c6 { background: linear-gradient(135deg, #181410 0%, #221a0c 100%); }
+
+  .placeholder-icon {
+    font-size: 2.5rem;
+    opacity: 0.25;
+  }
+  .placeholder-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    opacity: 0.6;
+    text-align: center;
+    padding: 0 1rem;
+    line-height: 1.6;
+  }
+
+  /* Real image support */
+  .card-img-placeholder img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+
+  .card-body { padding: 1.5rem; }
+  .card-client {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+  .card-arrow {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    width: 32px; height: 32px;
+    border: 1px solid var(--amber-dim);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--amber);
+    font-size: 0.75rem;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: all 0.3s;
+  }
+
+  /* Skills section */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+  .skill-pill {
+    border: 1px solid var(--border);
+    padding: 0.7rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .skill-pill:hover { border-color: var(--amber-dim); color: var(--cream); background: var(--bg2); }
+
+  /* Contact */
+  .contact-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .contact-heading em { color: var(--amber); font-style: italic; }
+  .contact-sub {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    text-decoration: none;
+    border: 1px solid var(--amber-dim);
+    padding: 0.9rem 2rem;
+    transition: all 0.25s;
+  }
+  .contact-link:hover { background: var(--amber); color: var(--bg); }
+
+  /* Footer */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(1);   transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(0.3); transform-origin: top; opacity: 0.5; }
+    100% { transform: scaleY(1);   transform-origin: top; opacity: 1; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Collaborations grid ── */
+  .collab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .collab-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    cursor: none;
+  }
+  .collab-card:hover {
+    border-color: var(--amber);
+    transform: translateY(-3px);
+  }
+  .collab-card:hover .collab-link {
+    color: var(--cream);
+    gap: 0.7rem;
+  }
+  .collab-img {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg3);
+  }
+  .collab-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .collab-card:hover .collab-img img { transform: scale(1.05); }
+
+  /* Placeholders (diseño sutil, consistente con la paleta) */
+  .collab-img.placeholder-y,
+  .placeholder-y {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(212,168,67,0.15), transparent 50%),
+      linear-gradient(135deg, #1a1f2e 0%, #0f1419 100%);
+  }
+  .collab-img.placeholder-y::before,
+  .placeholder-y::before {
+    content: '△';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: rgba(212,168,67,0.25);
+  }
+  .collab-img.placeholder-g,
+  .placeholder-g {
+    background:
+      radial-gradient(circle at 70% 40%, rgba(138,107,40,0.2), transparent 55%),
+      linear-gradient(135deg, #1f1a12 0%, #120e08 100%);
+  }
+  .collab-img.placeholder-g::before,
+  .placeholder-g::before {
+    content: '✦';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(212,168,67,0.25);
+  }
+  .collab-img.placeholder-yo,
+  .placeholder-yo {
+    background:
+      radial-gradient(circle at 30% 70%, rgba(212,168,67,0.18), transparent 50%),
+      linear-gradient(135deg, #2a1f15 0%, #1a120a 100%);
+  }
+  .collab-img.placeholder-yo::before,
+  .placeholder-yo::before {
+    content: '◈';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(212,168,67,0.3);
+  }
+  .collab-img.placeholder-e,
+  .placeholder-e {
+    background:
+      linear-gradient(135deg, #1c1c19 0%, #0c0c0b 100%);
+    position: relative;
+  }
+  .collab-img.placeholder-e::before,
+  .placeholder-e::before {
+    content: '';
+    position: absolute;
+    inset: 25% 25%;
+    border: 1px solid rgba(212,168,67,0.3);
+  }
+  .placeholder-p {
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(212,168,67,0.08), transparent 60%),
+      linear-gradient(135deg, #141412 0%, #0c0c0b 100%);
+    position: relative;
+  }
+  .placeholder-p::before {
+    content: '◦ ◦ ◦';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 0.8em;
+    color: rgba(212,168,67,0.4);
+  }
+
+  .collab-body {
+    padding: 1.25rem 1.25rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+  .collab-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.1rem;
+  }
+  .collab-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+  }
+  .collab-desc {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+  .collab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    transition: color 0.25s, gap 0.25s;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 2rem 4rem; }
+    .about-strip { flex-wrap: wrap; padding: 2rem; justify-content: center; }
+    section { padding: 4rem 2rem; }
+    .card-wide, .card-narrow, .card-third, .card-half { grid-column: span 12; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    #case-study > div > div:last-child { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DFC — Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Projects</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#colaboraciones">Clients</a></li>
+    <li><a href="#reel">Reel</a></li>
+    <li><a href="#sobre-mi">About</a></li>
+    <li><a href="#herramientas">Tools</a></li>
+    <li><a href="#contacto">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <p class="hero-label">Marketing & Digital Content — Nuevo León, MX</p>
+  <h1 class="hero-name">Diego<br><em>Camorlinga</em></h1>
+  <p class="hero-desc">
+    Content strategist and audiovisual producer with 3+ years taking brands from zero engagement to active communities. Specialized in brand storytelling, commercial production and digital campaigns with measurable results.
+  </p>
+  <a href="#proyectos" class="hero-cta">View projects →</a>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="about-strip reveal">
+  <div class="stat">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Years of experience</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="stat">
+    <div class="stat-num">9+</div>
+    <div class="stat-label">Brands managed</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="stat">
+    <div class="stat-num">30+</div>
+    <div class="stat-label">Influencers coordinated</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="stat">
+    <div class="stat-num">25+</div>
+    <div class="stat-label">Videos scripted</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="stat">
+    <div class="stat-num">0→✓</div>
+    <div class="stat-label">Engagement generated</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="proyectos">
+  <div class="section-label">Selected projects</div>
+  <div class="projects-grid">
+
+    <!-- Crazymoon — wide -->
+    <div class="project-card card-wide reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-placeholder c1">
+          <!--
+            INSTRUCCIÓN: Reemplaza este bloque con tu imagen real:
+            <img src="ruta/a/tu/imagen.jpg" alt="Crazymoon">
+          -->
+          <img src="./img/Hamburgesa.webp" alt="Crazymoon">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-client">Apolo Sessions · 2025–2026</div>
+        <h3 class="card-title">Crazymoon Craft Brewery</h3>
+        <p class="card-desc">Content strategy and audiovisual production to position the brand from scratch. Took the account from zero engagement to an active community. Produced and color-graded commercials with a distinct visual identity.</p>
+        <div class="card-tags">
+          <span class="tag">Digital Strategy</span>
+          <span class="tag">Commercials</span>
+          <span class="tag">Color Grading</span>
+          <span class="tag">Social Media</span>
+        </div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <!-- Casa Mi Herencia — narrow -->
+    <div class="project-card card-narrow reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-placeholder c2">
+          <!--
+            INSTRUCCIÓN: Reemplaza con tu imagen:
+            <img src="ruta/imagen.jpg" alt="Casa Mi Herencia">
+          -->
+          <img src="./img/Foto-Producto-HERENCIA.webp" alt="Casa Mi Herencia">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-client">Apolo Sessions · 2023–2025</div>
+        <h3 class="card-title">Casa Mi Herencia Distillery</h3>
+        <p class="card-desc">Social media management and audiovisual content production for a tequila distillery. Monthly editorial calendars and launch strategy.</p>
+        <div class="card-tags">
+          <span class="tag">Photography</span>
+          <span class="tag">Video</span>
+          <span class="tag">Editorial</span>
+        </div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <!-- ILP -->
+    <div class="project-card card-third reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-placeholder c3">
+          <!--
+            INSTRUCCIÓN: Reemplaza con tu imagen:
+            <img src="ruta/imagen.jpg" alt="ILP">
+          -->
+         <img src="./img/ILP-VERANO.webp" alt="ILP">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-client">Apolo Sessions · 2022–2025</div>
+        <h3 class="card-title">ILP English School</h3>
+        <p class="card-desc">3 years managing digital presence. Organic content production and enrollment cycle campaigns.</p>
+        <div class="card-tags">
+          <span class="tag">Social Media</span>
+          <span class="tag">Campaigns</span>
+        </div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <!-- Waners -->
+    <div class="project-card card-third reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-placeholder c5">
+          <!--
+            INSTRUCCIÓN: Reemplaza con tu imagen:
+            <img src="ruta/imagen.jpg" alt="Waners">
+          -->
+          <img src="./img/Montacargas.webp" alt="Waners">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-client">Waners — Grupo Zeji · 2026</div>
+        <h3 class="card-title">Industrial B2B Positioning</h3>
+        <p class="card-desc">Content strategy and scripting of 25+ videos for northeastern industrial market. Coordination with China-based team.</p>
+        <div class="card-tags">
+          <span class="tag">B2B</span>
+          <span class="tag">Video</span>
+          <span class="tag">KOC</span>
+        </div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <!-- Casa Mixteca -->
+    <div class="project-card card-third reveal">
+      <div class="card-img-wrap">
+        <div class="card-img-placeholder c4">
+          <!--
+            INSTRUCCIÓN: Reemplaza con tu imagen:
+            <img src="ruta/imagen.jpg" alt="Casa Mixteca">
+          -->
+          <img src="./img/Espiritus-del-Desierto.webp" alt="Casa Mixteca">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-client">Apolo Sessions · Nov 2024</div>
+        <h3 class="card-title">Casa Mixteca Distillery</h3>
+        <p class="card-desc">Audiovisual production and product photography for a seasonal launch campaign.</p>
+        <div class="card-tags">
+          <span class="tag">Photography</span>
+          <span class="tag">Launch</span>
+        </div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDY CRAZYMOON -->
+<section id="case-study" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-bottom: 6rem;">
+  <div class="section-label">Case study — Crazymoon</div>
+
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="reveal" style="margin-bottom: 3.5rem;">
+      <p style="font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem;">Jul 2025 — Abr 2026 · Full management period</p>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); line-height: 1.2; margin-bottom: 1.5rem;">
+        From an account with zero engagement to <em style="color: var(--amber); font-style: italic;">474,659 views</em> in 9 months.
+      </h2>
+      <p style="font-size: 1rem; line-height: 1.75; color: var(--text-dim); max-width: 720px;">
+        Crazymoon Craft Brewery tenía 4,113 seguidores pero publicaciones que alcanzaban apenas 5 likes. El reto: construir comunidad real, posicionar la marca en el nicho cervecero y generar conversaciones de maquilación. A continuación los resultados medibles del periodo.
+      </p>
+    </div>
+
+    <!-- KPI GRID -->
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 4rem;">
+      <div style="background: var(--bg3); border-left: 2px solid var(--amber); padding: 1.5rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--cream); line-height: 1;">474K</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem;">Total views</div>
+      </div>
+      <div style="background: var(--bg3); border-left: 2px solid var(--amber); padding: 1.5rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--cream); line-height: 1;">1,967</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem;">Likes · First viral video</div>
+      </div>
+      <div style="background: var(--bg3); border-left: 2px solid var(--amber); padding: 1.5rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--cream); line-height: 1;">147</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem;">Quote inquiries · 1 month</div>
+      </div>
+      <div style="background: var(--bg3); border-left: 2px solid var(--amber); padding: 1.5rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--cream); line-height: 1;">+65%</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem;">Followers vs previous period</div>
+      </div>
+      <div style="background: var(--bg3); border-left: 2px solid var(--amber); padding: 1.5rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--cream); line-height: 1;">9,989</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem;">Profile visits</div>
+      </div>
+    </div>
+
+    <!-- CHART 1: Views by month -->
+    <div class="reveal" style="background: var(--bg3); padding: 2.5rem 2rem; margin-bottom: 2rem; border: 1px solid var(--border);">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 1rem;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream);">Monthly views</h3>
+        <span style="font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.1em;">Jul 2025 → Abr 2026</span>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">Two key peaks: October 2025 (viral video in the craft brewing niche) and March-April 2026 (consolidated content strategy).</p>
+      <div style="position: relative; height: 280px;">
+        <canvas id="viewsChart"></canvas>
+      </div>
+    </div>
+
+    <!-- CHART 2 + Content format -->
+    <div class="reveal" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+      <div style="background: var(--bg3); padding: 2.5rem 2rem; border: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 1rem;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream);">Follower growth</h3>
+          <span style="font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.1em;">Cumulative</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">Sustained organic growth. Acceleration in Q1 2026 after consolidating the editorial calendar.</p>
+        <div style="position: relative; height: 240px;">
+          <canvas id="followersChart"></canvas>
+        </div>
+      </div>
+
+      <div style="background: var(--bg3); padding: 2.5rem 2rem; border: 1px solid var(--border);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.5rem;">Top performing formats</h3>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">Interactions by content type.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+              <span style="color: var(--cream); font-size: 0.85rem;">Reels</span>
+              <span style="font-family: 'DM Mono', monospace; color: var(--amber); font-size: 0.8rem;">2,676</span>
+            </div>
+            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="height: 100%; width: 100%; background: linear-gradient(90deg, var(--amber-dim), var(--amber));"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+              <span style="color: var(--text); font-size: 0.85rem;">Stories</span>
+              <span style="font-family: 'DM Mono', monospace; color: var(--text-dim); font-size: 0.8rem;">582</span>
+            </div>
+            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="height: 100%; width: 21.7%; background: var(--amber-dim);"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+              <span style="color: var(--text); font-size: 0.85rem;">Photo</span>
+              <span style="font-family: 'DM Mono', monospace; color: var(--text-dim); font-size: 0.8rem;">543</span>
+            </div>
+            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="height: 100%; width: 20.3%; background: var(--amber-dim);"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+              <span style="color: var(--text); font-size: 0.85rem;">Links</span>
+              <span style="font-family: 'DM Mono', monospace; color: var(--text-dim); font-size: 0.8rem;">321</span>
+            </div>
+            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="height: 100%; width: 12%; background: var(--amber-dim);"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+              <span style="color: var(--text-dim); font-size: 0.85rem;">Carousel</span>
+              <span style="font-family: 'DM Mono', monospace; color: var(--text-dim); font-size: 0.8rem;">184</span>
+            </div>
+            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="height: 100%; width: 6.9%; background: var(--amber-dim);"></div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 1.5rem; font-style: italic; line-height: 1.6;">
+          Strategic decision: prioritize Reels after identifying they generated 5× more interaction than photography. Autonomous audiovisual production allowed fast iteration at no additional cost.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLABORACIONES -->
+<section id="colaboraciones" style="padding-top: 6rem; padding-bottom: 6rem;">
+  <div class="section-label">Other clients & collaborations</div>
+
+  <div class="reveal" style="max-width: 900px; margin: 0 0 3.5rem;">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--cream); line-height: 1.25; margin-bottom: 1rem;">
+      <em style="color: var(--amber); font-style: italic;">Multisector</em> experience as photographer and videographer.
+    </h2>
+    <p style="font-size: 0.95rem; line-height: 1.75; color: var(--text-dim); max-width: 680px;">
+      Beyond full-strategy projects, I have collaborated with brands and projects across different sectors contributing audiovisual production, art direction, and social media content.
+    </p>
+  </div>
+
+  <div class="collab-grid">
+
+    <!-- Yeti Adventures -->
+    <a href="https://www.instagram.com/yetiadventuresmx" target="_blank" rel="noopener" class="collab-card reveal">
+      <div class="collab-img placeholder-y"></div>
+      <div class="collab-body">
+        <div class="collab-tag">Adventure Tourism</div>
+        <h3 class="collab-title">Yeti Adventures</h3>
+        <p class="collab-desc">Photography and audiovisual production for outdoor adventure packages.</p>
+        <span class="collab-link">View on Instagram →</span>
+      </div>
+    </a>
+
+    <!-- Granja El Ranchito -->
+    <a href="https://www.instagram.com/granja_el_ranchito" target="_blank" rel="noopener" class="collab-card reveal">
+      <div class="collab-img placeholder-g"></div>
+      <div class="collab-body">
+        <div class="collab-tag">Education · Family</div>
+        <h3 class="collab-title">Granja El Ranchito</h3>
+        <p class="collab-desc">Photo and video content for family-oriented educational experiences.</p>
+        <span class="collab-link">View on Instagram →</span>
+      </div>
+    </a>
+
+    <!-- Yollotl -->
+    <a href="https://www.instagram.com/yollotlsince2023" target="_blank" rel="noopener" class="collab-card reveal">
+      <div class="collab-img placeholder-yo"></div>
+      <div class="collab-body">
+        <div class="collab-tag">Gastronomy</div>
+        <h3 class="collab-title">Yollotl Restaurant</h3>
+        <p class="collab-desc">Food photography and audiovisual content for gastronomic positioning.</p>
+        <span class="collab-link">View on Instagram →</span>
+      </div>
+    </a>
+
+    <!-- Espacio & Experiencias -->
+    <a href="https://www.instagram.com/eccostudiomx" target="_blank" rel="noopener" class="collab-card reveal">
+      <div class="collab-img placeholder-e"></div>
+      <div class="collab-body">
+        <div class="collab-tag">Interior Design</div>
+        <h3 class="collab-title">Espacio & Experiencias</h3>
+        <p class="collab-desc">Photography arquitectónica y de espacios para proyecto de interiorismo.</p>
+        <span class="collab-link">View on Instagram →</span>
+      </div>
+    </a>
+
+    <!-- Proyectos personales -->
+    <a href="https://www.instagram.com/mr.randomspot" target="_blank" rel="noopener" class="collab-card reveal">
+      <div class="collab-img placeholder-p"></div>
+      <div class="collab-body">
+        <div class="collab-tag">Personal · Creative portfolio</div>
+        <h3 class="collab-title">Mr. Random Spot</h3>
+        <p class="collab-desc">Creative exploration in fine-art photography, portraiture, and independent visual storytelling.</p>
+        <span class="collab-link">View on Instagram →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- VIDEO REEL -->
+<section id="reel" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-top: 6rem; padding-bottom: 6rem;">
+  <div class="section-label">Video reel</div>
+
+  <div class="reveal" style="max-width: 900px; margin: 0 0 3.5rem;">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--cream); line-height: 1.25; margin-bottom: 1rem;">
+      Selected <em style="color: var(--amber); font-style: italic;">productions</em> — directed, shot & graded.
+    </h2>
+    <p style="font-size: 0.95rem; line-height: 1.75; color: var(--text-dim); max-width: 680px;">
+      All projects below were produced with my own equipment. From scripting and direction to color grading and final delivery.
+    </p>
+  </div>
+
+  <!-- Featured video -->
+  <div class="reveal" style="margin-bottom: 3rem;">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Casa Mi Herencia Distillery — Brand Commercial</p>
+    <div style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/LILdDSNinC8" title="Tequila Rancho mi Herencia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+    </div>
+  </div>
+
+  <!-- Crazymoon spots grid -->
+  <div class="reveal" style="margin-bottom: 2rem;">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Crazymoon Craft Brewery — Product Spots</p>
+  </div>
+  <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3rem;">
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/bkM9RulmX0I" title="Crazywings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">Crazywings</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Product spot · Direction, shooting & color grading</div>
+      </div>
+    </div>
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/yWAJcWr9VDg" title="CrazyBurger" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">CrazyBurger</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Product spot · Direction, shooting & color grading</div>
+      </div>
+    </div>
+    <div style="background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <div style="aspect-ratio: 16/9; position: relative;">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/48asB6CsRlI" title="CrazyBBQ Sandwich" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+      </div>
+      <div style="padding: 1rem 1.25rem;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream);">CrazyBBQ Sandwich</div>
+        <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Product spot · Direction, shooting & color grading</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal project -->
+  <div class="reveal">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;">Personal Project — Short Film</p>
+    <div style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: var(--bg3); border: 1px solid var(--border); overflow: hidden;">
+      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/8PWnHScWXaE" title="Personal Project" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%;"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-label">About</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;">
+    <div class="reveal">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--cream); line-height: 1.25; margin-bottom: 1.5rem;">
+        Creating content that <em style="color: var(--amber);">inspires</em> people<br>and moves brands.
+      </h2>
+      <p style="font-size: 0.9rem; line-height: 1.8; color: var(--text-dim); margin-bottom: 1rem;">
+        Marketing and Digital Media graduate (BUAP). Through Apolo Sessions I have managed brands in education, spirits, and manufacturing, developing a complete vision of the creative-strategic process.
+      </p>
+      <p style="font-size: 0.9rem; line-height: 1.8; color: var(--text-dim);">
+        I have my own photography and video equipment, which allows me to respond quickly, maintain visual coherence, and produce without relying on third parties.
+      </p>
+    </div>
+    <div class="reveal" style="padding-top: 0.5rem;">
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div style="border-left: 2px solid var(--amber); padding-left: 1.25rem;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.3rem;">Education</div>
+          <div style="color: var(--cream); font-size: 0.9rem;">B.A. Marketing & Digital Media — BUAP · Class of 2025</div>
+        </div>
+        <div style="border-left: 2px solid var(--border); padding-left: 1.25rem;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem;">Location</div>
+          <div style="color: var(--text); font-size: 0.9rem;">Nuevo León, Mexico · Available hybrid / remote</div>
+        </div>
+        <div style="border-left: 2px solid var(--border); padding-left: 1.25rem;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem;">Own gear</div>
+          <div style="color: var(--text); font-size: 0.9rem;">Camera, lighting, and audio for independent production</div>
+        </div>
+        <div style="border-left: 2px solid var(--border); padding-left: 1.25rem;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem;">Contact</div>
+          <div style="color: var(--text); font-size: 0.9rem;">diego.fcamorlinga@gmail.com · 229 551 2466</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas">
+  <div class="section-label">Tools & technologies</div>
+  <div class="skills-grid reveal">
+    <div class="skill-pill">DaVinci Resolve</div>
+    <div class="skill-pill">Premiere Pro</div>
+    <div class="skill-pill">Lightroom</div>
+    <div class="skill-pill">Photoshop</div>
+    <div class="skill-pill">Illustrator</div>
+    <div class="skill-pill">Figma</div>
+    <div class="skill-pill">Canva</div>
+    <div class="skill-pill">Notion</div>
+    <div class="skill-pill">Meta Ads</div>
+    <div class="skill-pill">Metricool</div>
+    <div class="skill-pill">Hootsuite</div>
+    <div class="skill-pill">Answer The Public</div>
+    <div class="skill-pill">Google Workspace</div>
+    <div class="skill-pill">Office 365</div>
+    <div class="skill-pill">Monday.com</div>
+    <div class="skill-pill">N8N</div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact-section">
+  <div class="section-label" style="justify-content: center;">Let's talk</div>
+  <h2 class="contact-heading reveal">Have a<br>project in <em>mind</em>?</h2>
+  <p class="contact-sub reveal">I'm available for new projects and collaborations.</p>
+  <div class="contact-links reveal">
+    <a href="https://wa.me/522295512466?text=Let%27s%20work%20together" class="contact-link" target="_blank" rel="noopener">Let's work together</a>
+    <a href="mailto:diego.fcamorlinga@gmail.com" class="contact-link">Send email</a>
+    <!-- Agrega tu LinkedIn aquí cuando lo tengas -->
+    <!-- <a href="https://linkedin.com/in/tu-perfil" class="contact-link" target="_blank">LinkedIn</a> -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Diego de Jesús Flores Camorlinga</span>
+  <span>Nuevo León, Mexico</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .project-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.transform += ' scale(1.8)'; ring.style.opacity = '0.8'; });
+  el.addEventListener('mouseleave', () => { ring.style.opacity = '0.5'; });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ═══ Crazymoon charts ═══
+const amber = '#d4a843';
+const amberDim = '#8a6b28';
+const textDim = '#6b6760';
+const border = '#2a2a26';
+
+const monthLabels = ['Jul 25', 'Ago 25', 'Sep 25', 'Oct 25', 'Nov 25', 'Dic 25', 'Ene 26', 'Feb 26', 'Mar 26', 'Abr 26'];
+
+// Chart 1 - Views
+const viewsCanvas = document.getElementById('viewsChart');
+if (viewsCanvas) {
+  const ctx1 = viewsCanvas.getContext('2d');
+  const gradient = ctx1.createLinearGradient(0, 0, 0, 280);
+  gradient.addColorStop(0, 'rgba(212, 168, 67, 0.35)');
+  gradient.addColorStop(1, 'rgba(212, 168, 67, 0.02)');
+
+  new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels: monthLabels,
+      datasets: [{
+        label: 'Views',
+        data: [7771, 9277, 10475, 151081, 79522, 17923, 3788, 23186, 51181, 120455],
+        borderColor: amber,
+        backgroundColor: gradient,
+        borderWidth: 2,
+        fill: true,
+        tension: 0.35,
+        pointBackgroundColor: amber,
+        pointBorderColor: '#0c0c0b',
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 7,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0c0c0b',
+          titleColor: '#f0ebe0',
+          bodyColor: amber,
+          borderColor: amberDim,
+          borderWidth: 1,
+          titleFont: { family: 'DM Mono', size: 11 },
+          bodyFont: { family: 'DM Sans', size: 13, weight: '500' },
+          padding: 12,
+          callbacks: {
+            label: (ctx) => `${ctx.parsed.y.toLocaleString('en-US')} views`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: border, drawTicks: false },
+          border: { display: false },
+          ticks: { color: textDim, font: { family: 'DM Mono', size: 10 } }
+        },
+        y: {
+          grid: { color: border, drawTicks: false },
+          border: { display: false },
+          ticks: {
+            color: textDim,
+            font: { family: 'DM Mono', size: 10 },
+            callback: (v) => (v >= 1000 ? (v/1000) + 'K' : v)
+          }
+        }
+      }
+    }
+  });
+}
+
+// Chart 2 - Followers cumulative
+const followersCanvas = document.getElementById('followersChart');
+if (followersCanvas) {
+  const ctx2 = followersCanvas.getContext('2d');
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: monthLabels,
+      datasets: [{
+        label: 'Followers',
+        data: [20, 35, 55, 118, 133, 156, 167, 196, 310, 358],
+        backgroundColor: (ctx) => {
+          const i = ctx.dataIndex;
+          return i === 9 ? amber : amberDim;
+        },
+        borderRadius: 2,
+        barPercentage: 0.72,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0c0c0b',
+          titleColor: '#f0ebe0',
+          bodyColor: amber,
+          borderColor: amberDim,
+          borderWidth: 1,
+          titleFont: { family: 'DM Mono', size: 11 },
+          bodyFont: { family: 'DM Sans', size: 13, weight: '500' },
+          padding: 12,
+          callbacks: {
+            label: (ctx) => `${ctx.parsed.y} followers`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { display: false },
+          ticks: { color: textDim, font: { family: 'DM Mono', size: 9 } }
+        },
+        y: {
+          grid: { color: border, drawTicks: false },
+          border: { display: false },
+          ticks: { color: textDim, font: { family: 'DM Mono', size: 10 } }
+        }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
